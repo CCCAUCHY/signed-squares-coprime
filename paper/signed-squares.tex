@@ -1,0 +1,271 @@
+% Stand-alone source. Run pdfLaTeX twice. No external figures or bibliography.
+\documentclass[12pt,a4paper]{article}
+% Fill only after review by a responsible human author.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=26mm,bottom=25mm,
+            headheight=25pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B3F51}
+\definecolor{teal}{HTML}{00675E}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={\AuthorName},
+  pdftitle={Infinitely many signed representations by distinct pairwise coprime squares},
+  pdfsubject={An exact classification by the number of summands}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Signed sums of squares}}
+\fancyhead[R]{\small\color{ink}\textsc{Exact length and coprimality}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.055}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Infinitely many signed representations\\[4pt]
+by distinct pairwise coprime squares\par}
+\medskip
+{\large\color{teal}An exact classification by the number of summands}
+\byline
+\end{center}
+\begingroup\small
+\noindent\textbf{Abstract.}
+We fix a positive integer and ask for infinitely many unordered signed
+representations of a prescribed length by squares of distinct pairwise
+coprime positive integers. We require that no nonempty subsum, with the
+given signs, vanish. Five terms always suffice. At three and four terms
+there are sharp congruence conditions modulo eight. The proof constructs
+a triple by the Chinese remainder theorem, then adds one term at a time
+while controlling all proper subsums.
+\endgroup
+
+\hd{The classification}
+For a finite set $S$ of pairs $(x,\eps)\in\Z_{>0}\times\{1,-1\}$, put
+\[
+                      V(S)=\sum_{(x,\eps)\in S}\eps x^2.
+\]
+Let $\Rset(N,j)$ consist of the sets $S$ of size exactly $j$ with
+$V(S)=N$, distinct and pairwise coprime roots $x$, and $V(T)\ne0$
+for every nonempty $T\subseteq S$. Subsets retain their signs.
+The sign lies outside the square. Permutations are not counted.
+
+\begin{theorem}\label{main}
+For $N>0$ and $j\ge0$, the set $\Rset(N,j)$ is infinite exactly in
+the following cases:
+\[
+ \begin{array}{ll}
+ j=3 & N\bmod8\notin\{3,5\},\\
+ j=4 & N\bmod8\ne4,\\
+ j\ge5 & \text{all }N.
+ \end{array}
+\]
+Otherwise every root in every representation is at most $N$.
+\end{theorem}
+
+The first two rows describe genuine exceptions. In particular,
+$\Rset(4,4)$ is empty, whereas $\Rset(4,5)$ is infinite. Thus five
+is the least length that works uniformly. A finite family need not
+be empty: $1^2+3^2+5^2=35$ is an example at length three.
+
+\newpage
+\hd{Why the remaining families are finite}
+No empty sum is positive. For one or two positive terms, each root
+is at most $N$. With two terms of opposite sign the larger root $x$
+must carry the positive sign. Writing the smaller root as $y$, we have
+\[
+                  N=(x-y)(x+y)\ge x+y .
+\]
+All-negative signs cannot occur for a positive target.
+
+\lead{Three and four terms}
+Pairwise coprimality permits at most one even root. With one even
+root the sum of three terms is even and that of four terms is odd.
+Thus in each of the excluded congruence classes all roots are odd.
+If $m$ signs are negative, then
+\[
+                       N\equiv j-2m\pmod8 .
+\]
+At $j=3$ the residues $3,5$ occur only for $m=0,3$; at $j=4$ the
+residue $4$ occurs only for $m=0,4$. Positivity forces $m=0$.
+Again every root is at most $N$. A finite collection of roots and
+two signs yield only finitely many finite sets. At $N=j=4$ all four
+positive squares would have to be $1$, contrary to distinctness.
+
+\hd{A stronger construction for the infinite cases}
+Let $A(K,j)$ be the test in Theorem~\ref{main}, now for any
+$K\in\Z$ with the usual residues in $\{0,\ldots,7\}$. We allow an
+intermediate total of zero and control only \emph{proper} subsums.
+
+\begin{lemma}\label{strong}
+Suppose $A(K,j)$ holds. For every integer $B\ge0$ there is a signed
+set $S$ of size $j$ with total $K$ and distinct pairwise coprime roots,
+such that
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item every root is greater than $B$;
+\item no prime between $7$ and $B$, inclusive, divides any root;
+\item $|V(T)|>B$ whenever $\varnothing\ne T\subsetneq S$.
+\end{enumerate}
+\end{lemma}
+
+The second condition will make a newly inserted prime coprime to
+every old root. The third gives room to change a subsum by the square
+of that prime. We prove the lemma by induction on the exact length.
+
+\newpage
+\hd{The three-term construction}
+If $K$ is even put $R=K$ and $h=1$. If $K$ is odd, the allowed
+residues are $1,7$. Choose $R$ from $K,-K$ so that $R\equiv7\pmod8$
+and put $h=2$. Write $K=\delta R$ with $\delta\in\{1,-1\}$.
+Both $R-h^2$ and $R+h^2$ are nonzero odd integers.
+
+\lead{Choosing the third root}
+Put $M=B+|R|+6$. For each prime $p\le M$ choose a nonzero residue
+$r_p$ as follows. For $p<7$ take $1$; otherwise take $r_p$ from
+$1,2,3$ so that
+\[
+ R+r_p^2-h^2\not\equiv0,\qquad R+r_p^2+h^2\not\equiv0\pmod p.
+\]
+Indeed $1,4,9$ are distinct modulo $p\ge7$ since their positive
+differences are $3,5,8$. Two forbidden values cannot exclude all
+three. The Chinese remainder theorem gives a common solution $z$,
+and adding multiples of the product of these primes gives
+$z>M+20$. In particular $z$ is odd.
+
+\lead{Making the first two roots}
+Set
+\[
+             y=\frac{R+z^2-h^2}{2h},\qquad x=y+h .
+\]
+For $h=1$ the numerator is even; for $h=2$ it is $4$ modulo eight,
+so $y$ is then odd. Since $z>|R|+20$ and $z>20$, the numerator is
+greater than $8z$. Hence $x>y>2z$. The identity $x^2-y^2-z^2=R$
+gives the desired total with signs $\delta,-\delta,-\delta$.
+
+The roots $x,y$ are coprime since their difference is $h$, and
+$y$ is odd when $h=2$. A prime dividing $z$ and either $y$ or $x$
+would, by
+\[
+               2hy=R+z^2-h^2,\quad 2hx=R+z^2+h^2,
+\]
+divide the corresponding nonzero constant $R-h^2$ or $R+h^2$.
+It would therefore be at most $M$, contrary to the choice of $z$.
+The same equations and the two avoided residues exclude every
+prime $7\le p\le B$ from $x$ and $y$.
+
+All singleton sums have magnitude greater than $B$. The magnitudes
+for pairs are $R+z^2$, $x^2-z^2$ and $y^2+z^2$, again greater than
+$B$. Reversing all signs preserves these bounds.
+
+\newpage
+\hd{Adding a term without introducing cancellation}
+Let $j\ge3$ and suppose $A(K,j+1)$. Choose a prime
+$p>B+|K|+7$. It is odd, so $p^2\equiv1\pmod8$. We choose
+$\sigma\in\{1,-1\}$ so that
+\[
+                      K'=K-\sigma p^2
+\]
+satisfies $A(K',j)$.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For $j=3$, the condition on $K$ excludes residue $4$. Odd $K$
+gives even $K'$. At residues $0,2,6$ take $\sigma=1,1,-1$,
+respectively, giving residues $7,1,7$ for $K'$.
+\item For $j=4$, the two values $K-1,K+1$ cannot both be $4$ modulo
+eight.
+\item For $j\ge5$, either choice works.
+\end{itemize}
+
+Apply induction at length $j$, target $K'$ and bound
+$B'=B+p^2+p$. Adjoin the term $(p,\sigma)$. All old roots are
+larger than $p$ and avoid $p$, since $7\le p\le B'$. Thus distinctness
+and pairwise coprimality persist. The new root avoids the primes
+from $7$ to $B$ as well.
+
+\lead{All nonempty proper subsets}
+Without the new term, a proper part of the old set has magnitude
+greater than $B'$. The entire old set has magnitude
+$|K'|\ge p^2-|K|>B$. With the new term alone the magnitude is
+$p^2>B$. With the new term and a nonempty proper part of the old
+set it is greater than $B'-p^2>B$. This exhausts the possibilities
+and proves Lemma~\ref{strong}.\hfill$\square$
+
+\lead{Infinitely many unordered representations}
+Return to $N>0$ and an allowed length. The full sum is nonzero and
+the lemma treats every nonempty proper subsum. If $\Rset(N,j)$
+were finite, the union of its sets of roots would have an upper
+bound $B$ (take zero for an empty union). The lemma produces a
+valid representation with all roots above $B$, impossible since
+$j\ge3$. This proves Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\hd{Witnesses and formal verification}
+The table records eight checked sets. A minus sign on an entry $x$
+means the summand $-x^2$, not $(-x)^2$. The last column describes
+the whole family, not the number of witnesses in the table.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$N$ & $j$ & Signed roots & $\Rset(N,j)$\\
+\midrule
+1 &3& $7,11,-13$ & infinite\\
+2 &3& $5,11,-12$ & infinite\\
+7 &3& $-5,-7,9$ & infinite\\
+3 &4& $1,5,11,-12$ & infinite\\
+4 &5& $1,-2,-5,-7,9$ & infinite\\
+35&3& $1,3,5$ & finite\\
+15&2& $-1,4$ & finite\\
+4 &3& $-1,-2,3$ & infinite\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The formal contract}
+In Lean, \texttt{SignedSquares.raw} spells out all conditions on a
+finite set of pairs of a natural number and a Boolean sign. The sign
+\texttt{true} denotes addition. The infinite and finite implications,
+the bound on every root, and the empty four-term family at four are
+separate declarations. No analytic or unproved number-theoretic
+premise is used. The result concerns squares, not arbitrary powers or
+prime roots.
+
+\lead{Checks}
+The independent source replay used Lean 4.36.0 and a locked Mathlib.
+Nine project modules were built in a fresh directory and replayed
+separately by the official checker. The 29 audited declarations use
+at most propositional extensionality, classical choice and quotient
+soundness. A further type audit checks the exact contract. The eight
+vectors above have direct kernel proofs. A separate integer program
+checked 464 generated representations, including every nonempty
+subset. These tests do not prove the classification.
+
+\lead{Provenance}
+This private supplement documents a new reconstruction dated
+13 December 2026, not a recovered earlier file. OpenAI Codex and Dot
+contributed the reconstruction, Lean implementation, exposition and
+checks. No claim of priority or independent human review is made.
+A responsible human author should review it before dissemination.
+\end{document}
